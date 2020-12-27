@@ -1,14 +1,15 @@
-The best way to understand what the Disruptor is, is to compare it to something well understood and quite similar in purpose.  In the case of the Disruptor this would be Java's [BlockingQueue](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/BlockingQueue.html).  Like a queue the purpose of the Disruptor is to move data (e.g. messages or events) between threads within the same process.  However there are some key features that the Disruptor provides that distinguish it from a queue.  They are:
+理解Disruptor最好的方式是与已知相似的工具做对比. 例如BlockingQueue在Java中的实现(http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/BlockingQueue.html). 像队列一样, Disruptor的目的是在同一Process, 不同Thread之间移动数据(信息或事件). 然而Disruptor有一些关键特性区别于Queue. 他们是:
 
-* Multicast events to consumers, with consumer dependency graph.
-* Pre-allocate memory for events.
-* Optionally lock-free.
+* Multicast事件给具有依赖图的消费者们
+* 预分配事件内存
+* 可选择无锁
 
-# Core Concepts
+# 核心概念
 
-Before we can understand how the Disruptor works, it is worthwhile defining a number of terms that will be used throughout the documentation and the code.  For those with a DDD bent, think of this as the ubiquitous language of the Disruptor domain.
+在我们理解Disruptor是如何工作之前, 让我们定义几个以下会通篇使用的术语.
 
-* [**Ring Buffer**](../blob/master/src/main/java/com/lmax/disruptor/RingBuffer.java):  The Ring Buffer is often considered the main aspect of the Disruptor, however from 3.0 onwards the Ring Buffer is only responsible for the storing and updating of the data (Events) that move through the Disruptor.  And for some advanced use cases can be completely replaced by the user.
+* [**Ring Buffer**](../blob/master/src/main/java/com/lmax/disruptor/RingBuffer.java):  Ring Buffer是Disruptor的核心部分, 但是在3.0版本之后Ring Buffer只负责存储和更新流过Disruptor的数据(事件). 在一些高级的使用场景中Ring Buffer可以完全被用户替换.
+
 * [**Sequence**](../blob/master/src/main/java/com/lmax/disruptor/Sequence.java):  The Disruptor uses Sequences as a means to identify where a particular component is up to.  Each consumer (EventProcessor) maintains a Sequence as does the Disruptor itself.  The majority of the concurrent code relies on the the movement of these Sequence values, hence the Sequence supports many of the current features of an AtomicLong.  In fact the only real difference between the 2 is that the Sequence contains additional functionality to prevent false sharing between Sequences and other values.
 * [**Sequencer**](../blob/master/src/main/java/com/lmax/disruptor/Sequencer.java):  The Sequencer is the real core of the Disruptor.  The 2 implementations (single producer, multi producer) of this interface implement all of the concurrent algorithms use for fast, correct passing of data between producers and consumers.
 * [**Sequence Barrier**](../blob/master/src/main/java/com/lmax/disruptor/SequenceBarrier.java):  The Sequence Barrier is produced by the Sequencer and contains references to the main published Sequence from the Sequencer and the Sequences of any dependent consumer.  It contains the logic to determine if there are any events available for the consumer to process.
