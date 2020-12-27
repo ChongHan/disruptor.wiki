@@ -10,7 +10,9 @@
 
 * [**Ring Buffer**](../blob/master/src/main/java/com/lmax/disruptor/RingBuffer.java):  Ring Buffer是Disruptor的核心部分, 但是在3.0版本之后Ring Buffer只负责存储和更新流过Disruptor的数据(事件). 在一些高级的使用场景中Ring Buffer可以完全被用户替换.
 
-* [**Sequence**](../blob/master/src/main/java/com/lmax/disruptor/Sequence.java):  The Disruptor uses Sequences as a means to identify where a particular component is up to.  Each consumer (EventProcessor) maintains a Sequence as does the Disruptor itself.  The majority of the concurrent code relies on the the movement of these Sequence values, hence the Sequence supports many of the current features of an AtomicLong.  In fact the only real difference between the 2 is that the Sequence contains additional functionality to prevent false sharing between Sequences and other values.
+* [**Sequence**](../blob/master/src/main/java/com/lmax/disruptor/Sequence.java):  Disruptor使用Sequences辨析组块的进度。每个消费者（EventProcessor）维护一个Sequence，Disruptor也一样。绝大部分的并发代码依赖这些Sequence的值的变化，因此Sequence支持很多AtomicLong的特性。实际上Sequence可以避免伪共享（与其他的Sequence或者别的值）是它与AtomicLong的唯一区别。
+
+
 * [**Sequencer**](../blob/master/src/main/java/com/lmax/disruptor/Sequencer.java):  The Sequencer is the real core of the Disruptor.  The 2 implementations (single producer, multi producer) of this interface implement all of the concurrent algorithms use for fast, correct passing of data between producers and consumers.
 * [**Sequence Barrier**](../blob/master/src/main/java/com/lmax/disruptor/SequenceBarrier.java):  The Sequence Barrier is produced by the Sequencer and contains references to the main published Sequence from the Sequencer and the Sequences of any dependent consumer.  It contains the logic to determine if there are any events available for the consumer to process.
 * [**Wait Strategy**](../blob/master/src/main/java/com/lmax/disruptor/WaitStrategy.java):  The Wait Strategy determines how a consumer will wait for events to be placed into the Disruptor by a producer.  More details are available in the section about being optionally lock-free.
