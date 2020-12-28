@@ -12,14 +12,19 @@
 
 * [**Sequence**](../blob/master/src/main/java/com/lmax/disruptor/Sequence.java):  Disruptor使用Sequences辨析组块的进度。每个消费者（EventProcessor）维护一个Sequence，Disruptor也一样。绝大部分的并发代码依赖这些Sequence的值的变化，因此Sequence支持很多AtomicLong的特性。实际上Sequence可以避免伪共享（与其他的Sequence或者别的值）是它与AtomicLong的唯一区别。
 
+* [**Sequencer**](../blob/master/src/main/java/com/lmax/disruptor/Sequencer.java):  Sequencer是Disruptor真正的核心，两个接口的实现（单生产者，多生产者）包含了所有消费者和生产者之间快速，正确的传递数据的并发算法的使用。
 
-* [**Sequencer**](../blob/master/src/main/java/com/lmax/disruptor/Sequencer.java):  The Sequencer is the real core of the Disruptor.  The 2 implementations (single producer, multi producer) of this interface implement all of the concurrent algorithms use for fast, correct passing of data between producers and consumers.
-* [**Sequence Barrier**](../blob/master/src/main/java/com/lmax/disruptor/SequenceBarrier.java):  The Sequence Barrier is produced by the Sequencer and contains references to the main published Sequence from the Sequencer and the Sequences of any dependent consumer.  It contains the logic to determine if there are any events available for the consumer to process.
-* [**Wait Strategy**](../blob/master/src/main/java/com/lmax/disruptor/WaitStrategy.java):  The Wait Strategy determines how a consumer will wait for events to be placed into the Disruptor by a producer.  More details are available in the section about being optionally lock-free.
-* **Event**:  The unit of data passed from producer to consumer.  There is no specific code representation of the Event as it defined entirely by the user.
-* [**EventProcessor**](../blob/master/src/main/java/com/lmax/disruptor/EventProcessor.java):  The main event loop for handling events from the Disruptor and has ownership of consumer's Sequence.  There is a single representation called [BatchEventProcessor](../blob/master/src/main/java/com/lmax/disruptor/BatchEventProcessor.java) that contains an efficient implementation of the event loop and will call back onto a used supplied implementation of the EventHandler interface.
-* [**EventHandler**](../blob/master/src/main/java/com/lmax/disruptor/EventHandler.java):  An interface that is implemented by the user and represents a consumer for the Disruptor.
-* **Producer**:  This is the user code that calls the Disruptor to enqueue Events.  This concept also has no representation in the code.
+* [**Sequence Barrier**](../blob/master/src/main/java/com/lmax/disruptor/SequenceBarrier.java): Sequence Barrier由Sequencer创建，它包含了来自Sequencer的主生产Sequence和有依赖的消费者们的Sequence的引用。它包含了判断是否有可以被消费者消费的事件的逻辑。
+
+* [**Wait Strategy**](../blob/master/src/main/java/com/lmax/disruptor/WaitStrategy.java):  Wait Strategy决定一个消费者如何在生产者生产事件时等待。详见选择性lock-free单元。
+
+* **Event**:  一个从生产者到消费者的数据单元，由用户定义。 
+
+* [**EventProcessor**](../blob/master/src/main/java/com/lmax/disruptor/EventProcessor.java):  主要的事件循环机制，管理来自Disruptor的事件，拥有消费者的Sequence。有一个实现类[BatchEventProcessor](../blob/master/src/main/java/com/lmax/disruptor/BatchEventProcessor.Java)包含了高效事件循环机制的实现而且会回调到用户提供的EventHandler接口的实现类。
+
+* [**EventHandler**](../blob/master/src/main/java/com/lmax/disruptor/EventHandler.java):  用户实现的接口，代表一个Disruptor的消费者。
+
+* **Producer**:  用户代码实现，调用Disruptor以入队事件This is the user code that calls the Disruptor to enqueue Events.  This concept also has no representation in the code.
 
 To put these elements into context, below is an example of how LMAX uses the Disruptor within its high performance core services, e.g. the exchange.
 
