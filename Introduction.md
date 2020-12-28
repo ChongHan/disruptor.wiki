@@ -30,7 +30,7 @@ To put these elements into context, below is an example of how LMAX uses the Dis
 
 **Figure 1.** Disruptor with a set of dependent consumers.
 
-![Disruptor](images/Models.png)
+![Disruptor](https://github.com/LMAX-Exchange/disruptor/wiki/images/Models.png)
 
 # Multicast Events
 
