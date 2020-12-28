@@ -1,3 +1,5 @@
+英文 [Wiki](https://github.com/LMAX-Exchange/disruptor/wiki/Introduction)
+
 理解Disruptor最好的方式是与已知相似的工具做对比. 例如[BlockingQueue](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/BlockingQueue.html)在Java中的实现. 像队列一样, Disruptor的目的是在同一Process, 不同Thread之间移动数据(信息或事件). 然而Disruptor有一些关键特性区别于Queue. 他们是:
 
 * Multicast事件给具有依赖图的消费者们
