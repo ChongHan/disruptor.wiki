@@ -24,7 +24,7 @@
 
 * [**EventHandler**](../blob/master/src/main/java/com/lmax/disruptor/EventHandler.java):  用户实现的接口，代表一个Disruptor的消费者。
 
-* **Producer**:  用户代码实现，调用Disruptor以入队事件This is the user code that calls the Disruptor to enqueue Events.  This concept also has no representation in the code.
+* **Producer**:  用户代码实现，调用Disruptor把事件入队。库中没有实现。
 
 To put these elements into context, below is an example of how LMAX uses the Disruptor within its high performance core services, e.g. the exchange.
 
