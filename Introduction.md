@@ -48,7 +48,7 @@ Figure 1. 可看到有三个Event Handlers（JournalConsumer, ReplicationConsume
 参阅 Figure 1. 一共有三个消费者监听来自Ring Buffer的事件。这个案例中具有依赖图。ApplicationConsumer依赖于JournalConsumer和ReplicationConsumer。这表示JournalConsumer和ApplicationConsumer可以独立并行的运行。依赖关系可以从ApplicationConsumer的SequenceBarrier到JournalConsumer和ReplicationConsumer的Sequence观测到。另外一个值得注意的是Sequencer和下行的消费者的关系。它的职责之一是确保消息的发布不覆盖Ring Buffer。任何下行消费者的Sequence不能小于Ring Buffer的Sequence减去Ring Buffer的大小。然而依赖图的应用可以进一步优化，因为ApplicationConsumer的Sequence一定会等于或小雨JournalConsumer和ReplicationConsumer（依赖关系保证）Sequencer可以只关注ApplicationConsumer的Sequence。广义上来说Sequencer只需要关注依赖树叶子上的消费者Sequence。
 
 
-# 事件预分配
+## 事件预分配
 
 One of the goals of the Disruptor was to enable use within a low latency environment.  Within low-latency systems it is necessary to reduce or remove memory allocations.  In Java-based system the purpose is to reduce the number stalls due to garbage collection (in low-latency C/C++ systems, heavy memory allocation is also problematic due to the contention that be placed on the memory allocator).
 
