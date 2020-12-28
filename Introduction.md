@@ -50,9 +50,10 @@ Figure 1. 可看到有三个Event Handlers（JournalConsumer, ReplicationConsume
 
 ## 事件预分配
 
-One of the goals of the Disruptor was to enable use within a low latency environment.  Within low-latency systems it is necessary to reduce or remove memory allocations.  In Java-based system the purpose is to reduce the number stalls due to garbage collection (in low-latency C/C++ systems, heavy memory allocation is also problematic due to the contention that be placed on the memory allocator).
+Disruptor的目标之一是能适用于低延迟场景。在低延迟系统里减少内存分配是必要的。在基于Java的系统里的目的是减少因为垃圾收集的停顿（在低延迟C/C++系统里，过高内存分配导致内存分配器竞争也是个难题）。
 
-To support this the user is able to preallocate the storage required for the events within the Disruptor.  During construction and EventFactory is supplied by the user and will be called for each entry in the Disruptor's Ring Buffer.  When publishing new data to the Disruptor the API will allow the user to get hold of the constructed object so that they can call methods or update fields on that store object.  The Disruptor provides guarantees that these operations will be concurrency-safe as long as they are implemented correctly.
+为了解决这个问题，用户可以预分配事件在Disruptor的存储。在构造时用户创建EventFactory，它被每一个Disruptor的Ring Buffer上的条目调用。当发布新数据到Disruptor的时候，API允许用户获得一个创建好的对象，用户可以调用函数以更新在对象中的成员变量。Disruptor保证这些操作如果实现正确的话在是并发安全的。
+
 
 # Optionally Lock-free
 
