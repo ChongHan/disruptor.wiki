@@ -37,7 +37,8 @@
 这是Disruptor与队列的最大的特性区别。当多个消费者监听同一个Disruptor，所有的事件都发布到所有的消费者，相比之下队列一个事件只能发送给一个消费者。Disruptor的目的是应用于多个，并行，独立的并在同一数据上操作的业务。在LMAX的典例：我们有三个业务，日志（把输入数据写入持久性日志文件），复制（发送输入数据到另一个机器以确保我们有远程的备份数据），主业务（真正的处理数据）。
 
 
-Looking at Figure 1. is possible to see that there are 3 Event Handlers listening (JournalConsumer, ReplicationConsumer and ApplicationConsumer) to the Disruptor, each of these Event Handlers will receive all of the messages available in the Disruptor (in the same order).  This allow for work for each of these consumers to operate in parallel.
+Figure 1. 可看到有三个Event Handlers（JournalConsumer, ReplicationConsumer and ApplicationConsumer）监听Disruptor，每个Event Handler将收到Disruptor可获得的所有的信息（相同顺序）。这使每个消费者可以并行运行。
+
 
 ## Consumer Dependency Graph
 
