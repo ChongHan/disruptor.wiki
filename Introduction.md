@@ -40,16 +40,15 @@
 Figure 1. 可看到有三个Event Handlers（JournalConsumer, ReplicationConsumer and ApplicationConsumer）监听Disruptor，每个Event Handler将收到Disruptor可获得的所有的信息（相同顺序）。这使每个消费者可以并行运行。
 
 
-## Consumer Dependency Graph
+## 消费者依赖图
 
 支持消费者之间的协调是实际应用中并行处理的前提。参阅上文的案例，阻止业务处理消费者消费直到日志和复制消费者完成了他们的任务是非常必要的。我们称之为门控，或者更准确的是这个行为的超集特性称作门控。门控在两种情况下发生。首先我们需要保证生产者不能超过消费者。它由调用RingBuffer.addGatingConsumers()把消费者加入Disruptor负责。其次我们之前讨论的案例的实现为创建一个Sequence Barrier包含需要首先完成处理事件的组件的Sequences。
 
 
-参阅 Figure 1. 一共有三个消费者监听来自Ring Buffer的事件。这个案例中具有依赖图。ApplicationConsumer依赖于JournalConsumer和ReplicationConsumer。这表示JournalConsumer和ApplicationConsumer可以独立并行的运行。
+参阅 Figure 1. 一共有三个消费者监听来自Ring Buffer的事件。这个案例中具有依赖图。ApplicationConsumer依赖于JournalConsumer和ReplicationConsumer。这表示JournalConsumer和ApplicationConsumer可以独立并行的运行。依赖关系可以从ApplicationConsumer的SequenceBarrier到JournalConsumer和ReplicationConsumer的Sequence观测到。另外一个值得注意的是Sequencer和下行的消费者的关系。它的职责之一是确保消息的发布不覆盖Ring Buffer。任何下行消费者的Sequence不能小于Ring Buffer的Sequence减去Ring Buffer的大小。然而依赖图的应用可以进一步优化，因为ApplicationConsumer的Sequence一定会等于或小雨JournalConsumer和ReplicationConsumer（依赖关系保证）Sequencer可以只关注ApplicationConsumer的Sequence。广义上来说Sequencer只需要关注依赖树叶子上的消费者Sequence。
 
- The dependency relationship can be seen by the connection from the ApplicationConsumer's SequenceBarrier to the Sequences of the JournalConsumer and ReplicationConsumer.  It is also worth noting the relationship that the Sequencer has with the downstream consumers.  One of its roles is to ensure that publication does not wrap the Ring Buffer.  To do this none of the downstream consumer may have a Sequence that is lower than the Ring Buffer's Sequence less the size of the Ring Buffer.  However using the graph of dependencies an interesting optimisation can be made.  Because the ApplicationConsumers Sequence is guaranteed to be less than or equal to JournalConsumer and ReplicationConsumer (that is what that dependency relationship ensures) the Sequencer need only look at the Sequence of the ApplicationConsumer.  In a more general sense the Sequencer only needs to be aware of the Sequences of the consumers that are the leaf nodes in the dependency tree.
 
-# Event Preallocation
+# 事件预分配
 
 One of the goals of the Disruptor was to enable use within a low latency environment.  Within low-latency systems it is necessary to reduce or remove memory allocations.  In Java-based system the purpose is to reduce the number stalls due to garbage collection (in low-latency C/C++ systems, heavy memory allocation is also problematic due to the contention that be placed on the memory allocator).
 
