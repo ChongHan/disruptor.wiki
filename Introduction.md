@@ -26,13 +26,13 @@
 
 * **Producer**:  用户代码实现，调用Disruptor把事件入队。库中没有实现。
 
-To put these elements into context, below is an example of how LMAX uses the Disruptor within its high performance core services, e.g. the exchange.
+将这些成分放入背景中，下面是LMAX如何在核心服务中使用Disruptor，例如交易所。
 
-**Figure 1.** Disruptor with a set of dependent consumers.
+**Figure 1.** Disruptor 和几个有依赖关系的消费者。
 
 ![Disruptor](https://github.com/LMAX-Exchange/disruptor/wiki/images/Models.png)
 
-# Multicast Events
+# Multicast 事件
 
 This is the biggest behavioural difference between queues and the Disruptor.  When you have multiple consumers listening on the same Disruptor all events are published to all consumers in contrast to a queue where a single event will only be sent to a single consumer.  The behaviour of the Disruptor is intended to be used in cases where you need to independent multiple parallel operations on the same data.  The canonical example from LMAX is where we have three operations, journalling (writing the input data to a persistent journal file), replication (sending the input data to another machine to ensure that there is a remote copy of the data), and business logic (the real processing work).
 
