@@ -55,6 +55,6 @@ Disruptor的目标之一是能适用于低延迟场景。在低延迟系统里�
 为了解决这个问题，用户可以预分配事件在Disruptor的存储。在构造时用户创建EventFactory，它被每一个Disruptor的Ring Buffer上的条目调用。当发布新数据到Disruptor的时候，API允许用户获得一个创建好的对象，用户可以调用函数以更新在对象中的成员变量。Disruptor保证这些操作如果实现正确的话在是并发安全的。
 
 
-# Optionally Lock-free
+# 可选择无锁
 
-Another key implementation detail pushed by the desire for low-latency is the extensive use of lock-free algorithms to implement the Disruptor.  All of the memory visibility and correctness guarantees are implemented using memory barriers and/or compare-and-swap operations.  There is only one use-case where a actual lock is required and that is within the BlockingWaitStrategy.  This is done solely for the purpose of using a Condition so that a consuming thread can be parked while waiting for new events to arrive.  Many low-latency systems will use a busy-wait to avoid the jitter that can be incurred by using a Condition, however in number of system busy-wait operations can lead to significant degradation in performance, especially where the CPU resources are heavily constrained.  E.g. web servers in virtualised-environments.
+因为低延迟需求的推动，另外一个关键的实现细节是在Disruptor里广泛使用无锁算法。所有的内存可见性和正确性是用内存屏障（memory barriers）和比较并交换（CAS/compare-and-swap）操作实现的。只有在BlockWaitStrategy里的一个用例需要用锁，它这样实现只是为了用Condition来使消费线程在等待新事件到来的时候挂起。很多低延迟系统用忙碌等待来避免Condition导致的延迟抖动，然而在很多系统中忙碌等待会导致性能大量下降，尤其当CPU资源严重受限时。例如虚拟化的web服务器。
