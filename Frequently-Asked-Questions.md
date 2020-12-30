@@ -40,8 +40,9 @@
         }
     }
 
-Some would ask if one consumer takes too long on a transaction it will block all queued on that ordinal.  Technically this is possible but one must consider that the batching effect then kicks in thus saving cost for those behind.  With this approach the concurrency costs are so low you may find even small stalls are less costly than a queue based alternative.
+有的人会有疑问，如果一个消费者在一个事物花费过多时间，它会阻止所有后面的事务。技术上来说这是可能的，但是你应该考虑到后面的批处理效力。这样的配置下并发开销非常小，你会发现小的拖延与队列化的解决方案对比使非常小的。
 
-### What size should I make the ring buffer?
+### 如何设置ring buffer的大小？
 
-For very high performance the ring buffer, and its contents, should fit in L3 CPU cache for exchanging between threads.  If the ring buffer is used for a replay scenario, such as market data or network recovery, it may be larger and have obvious performance implications from the cache misses. 
+对于高性能的ring buffer和它的内容来说，在不同的线程中交流，它最好能放在L3 CPU cache里。如果ring buffer是在重放的情况下使用，例如市场数据或网络恢复，它可以更大一些，当然由于缓存未中这会导致一些性能下降
+
