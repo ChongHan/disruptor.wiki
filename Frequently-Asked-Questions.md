@@ -13,7 +13,9 @@
 没有，当sequence发布后，所有事件的变化马上会对RingBuffer的EventProcessor可见。这是低延迟的关键。
 
 
-### How do you arrange a Disruptor with multiple consumers so that each event is only consumed once?
+### 当多个消费者的情况如何使每个事件只消费一次？
+
+有两个办法，第一个是使用Workerpool。第二个是用
 
 There are 2 approaches, the first is to use the WorkerPool.  The second it to use the 'striped' EventHandler approach described below.
 
