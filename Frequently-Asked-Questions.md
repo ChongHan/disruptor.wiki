@@ -4,15 +4,14 @@
 
 有两个原因。首先我们想与这个领域的一些共识区分，因为我们认为它们是错误的。但是老实说我们无法拒绝这个诱惑；当时有一些关于Phaser（移相器）在Java中的讨论，年轻的朋友未必了解，Phaser和破坏者（Disruptor）分别是联邦和克林贡在星际迷航中的武器。
 
-Well there are two reasons.  Primarily we wanted to disrupt the common assumptions in this space because we think that they are wrong. But, to be honest, we also couldn’t resist the temptation; There was some talk about Phasers in Java at the time when we named it and, for those of you too young to care, Phasers were the Federation weapon and Disruptors the Klingon equivalent in Star Trek.
+### 交换的条目严格遵守先进先出吗？
 
-### Are the entries exchanged in a strict FIFO manner?
+是的所有交换的条目都遵循获得的Sequence严格遵守先进先出。
 
-Yes all entries exchanged in a strict FIFO manner based on the claim sequence.
+### 有为了性能而削弱一致性的结构吗？
 
-### Do you relax the consistency model to gain performance?
+没有，当sequence发布后，所有事件的变化马上会对RingBuffer的EventProcessor可见。这是低延迟的关键。
 
-No, all changes to an event are made immediately available to the EventProcessors of the RingBuffer when the sequence is published.  This is key to low-latency performance.
 
 ### How do you arrange a Disruptor with multiple consumers so that each event is only consumed once?
 
