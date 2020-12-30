@@ -15,11 +15,10 @@
 
 ### 当多个消费者的情况如何使每个事件只消费一次？
 
-有两个办法，第一个是使用Workerpool。第二个是用
+有两个办法，第一个是使用Workerpool。第二个是用‘简易’版EventHandler如下。
 
-There are 2 approaches, the first is to use the WorkerPool.  The second it to use the 'striped' EventHandler approach described below.
+如果我们有四个handlers，分配序数给每个，消费者只需做序数与序列号的取模运算然后与之序数做比较。
 
-If we have 4 handlers and assign each an ordinal (0 through 3), then the consumer need only do a modulo operation using the sequence number and the number of consumers and compare it to its ordinal value.
 
     public final class MyHandler implements EventHandler<ValueEvent>
     {
