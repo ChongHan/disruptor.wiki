@@ -84,9 +84,10 @@ public class LongEventProducerWithTranslator
 }
 ```
 
-The other advantage of this approach is that the translator code can be pulled into a separate class and easily unit tested independently.  The Disruptor provides a number of different interfaces (EventTranslator, EventTranslatorOneArg, EventTranslatorTwoArg, etc.) that can be implemented to provide translators.  The reason for is to allow for the translators to be represented as static classes or non-capturing lambda (when Java 8 rolls around) as the arguments to the translation method are passed through the call on the Ring Buffer through to the translator.
+这样处理方式的另一个好处的我们的translator代码可以被重构到一个单独的类并有单元测试独立测试。Disruptor提供多种接口 (EventTranslator, EventTranslatorOneArg, EventTranslatorTwoArg, etc.) 都可以实现为提供translator的类。这样做的可以使translators用静态类或者非捕获lambda在translation函数的参数表示并通过translator传送Ring Buffer。
 
-### Publishing Using the Legacy API
+
+### 用 Legacy API 发布
 
 There is a more "raw" approach that we can use.
 
