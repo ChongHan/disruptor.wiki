@@ -169,7 +169,8 @@ public class LongEventMain
 
 ### Using Java 8
 
-One of the design influences of the Disruptor's API was that Java 8 was going to rely on the concept of [Functional Interfaces](http://docs.oracle.com/javase/8/docs/api/java/lang/FunctionalInterface.html) to serve as type declarations for Java Lambdas.  Most of the interface definitions in the Disruptor API fit the requirements of a Functional Interface so that a Lambda can be used instead of a custom class, which can reduce the boiler place required.
+Disruptor API的设计影响之一是Java 8的[函数式接口](http://docs.oracle.com/javase/8/docs/api/java/lang/FunctionalInterface.html)会作为Java Lambdas的类型声明。Disruptor API中大部分的接口适用函数式接口，所以自定义类可以替换成Lambda，减少很多八股代码。
+
 
 ```Java
 import com.lmax.disruptor.dsl.Disruptor;
@@ -207,7 +208,8 @@ public class LongEventMain
 }
 ```
 
-Note how a number of the classes (e.g. handler, translator) are no longer required.  Also note how the lambda used for `publishEvent()` only refers to the parameters that are passed in.  If we were to instead write that code as:
+注意很多类(e.g. handler, translator)都不需要了。并且请注意 `publishEvent()` 的lambda只提到输入的参数。如果我们这样写的话：
+
 
 ```Java
 ByteBuffer bb = ByteBuffer.allocate(8);
@@ -219,7 +221,9 @@ for (long l = 0; true; l++)
 }
 ```
 
-This would create a capturing lambda, meaning that it would need to instantiate an object to hold the `ByteBuffer bb` variable as it passes the lambda through to the `publishEvent()` call.  This will create additional (unnecessary) garbage, so the call that passes the argument through to the lambda should be preferred if low GC pressure is a requirement.
+这会建立一个捕获lambda，这意味着它会建立一个对象来持有 `ByteBuffer bb` ，因为它需要将之通过lambda传送到 `publishEvent()` 的调用。这会导致更多的垃圾（不必要的），所以如果低延迟是需求的话将buffer放入lambda的参数中是推荐的用法。
+
+使用方法引用替换匿名lambda可以以下方式写。
 
 Give that method references can be used instead of anonymous lamdbas it is possible to rewrite the example in this fashion.
 
