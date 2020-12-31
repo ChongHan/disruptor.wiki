@@ -327,10 +327,8 @@ Disruptor默认的等待策略是BlockingWaitStrategy。BlockingWaitStrategy内�
 
 ### [SleepingWaitStrategy](../blob/master/src/main/java/com/lmax/disruptor/SleepingWaitStrategy.Java)
 
-像BlockingWaitStrategy，SleepingWaitStrategy试图保守利用CPU，用忙碌等待循环，但是在循环中调用[`LockSupport.parkNanos(1)`](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/LockSupport.html#parkNanos(long))，在一个典型的Linux系统上它会暂停线程60µs左右。然而它的好处是生产者线程除了给计数器增值并不需要做别的事情，它不需要通知状态变量。但是
+像BlockingWaitStrategy，SleepingWaitStrategy试图保守利用CPU，用忙碌等待循环，但是在循环中调用[`LockSupport.parkNanos(1)`](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/LockSupport.html#parkNanos(long))，在一个典型的Linux系统上它会暂停线程60µs左右。然而它的好处是生产者线程除了给计数器增值并不需要做别的事情，它不需要通知状态变量。但是这会导致事件从生产者到消费者线程的延迟会增加。这最好在不需要低延迟，但是希望对消费者线程低影响的情景下使用。这是一个通常在异步logging中使用的策略。
 
-
-  On a typical Linux system this will pause the thread for around 60µs.  However it has the benefit that the producing thread does not need to take any action other increment the appropriate counter and does not require the cost of signalling a condition variable.  However, the mean latency of moving the event between the producer and consumer threads will be higher.  It works best in situations where low latency is not required, but a low impact on the producing thread is desired.  A common use case is for asynchronous logging.
 
 ### [YieldingWaitStrategy](../blob/master/src/main/java/com/lmax/disruptor/YieldingWaitStrategy.java)
 
