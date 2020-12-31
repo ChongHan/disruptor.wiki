@@ -278,9 +278,9 @@ public class LongEventMain
 使用上文的方式可以适配很多部署方案。然而如果你可以假设Disruptor运行的软硬件环境，你可以利用调试参数提升性能。有两种主要的调试参数，单一生产者vs多生产者和不同的等待策略。
 
 
-## Single vs. Multiple Producers
+## 单 vs. 多生产者
 
-One of the best ways to improve performance in concurrent systems is to adhere to the [Single Writer Principle](http://mechanical-sympathy.blogspot.co.nz/2011/09/single-writer-principle.html), this applies to the Disruptor.  If you are in the situation where there will only ever be a single thread producing events into the Disruptor, then you can take advantage of this to gain additional performance.
+最好的提升性能的方式之一是遵守[单独写原则](http://mechanical-sympathy.blogspot.co.nz/2011/09/single-writer-principle.html)，这也适用于Disruptor。如果您的环境只有一个生产者线程生产事件到Disruptor，那么你可以利用这点来提升性能。
 
 ```Java
 public class LongEventMain
@@ -296,7 +296,9 @@ public class LongEventMain
 }
 ```
 
-To give an indication of how much of a performance advantage can be achieved through this technique we can change the producer type in the [OneToOne performance test](../blob/master/src/perftest/java/com/lmax/disruptor/sequenced/OneToOneSequencedThroughputTest.java).  Tests run on i7 Sandy Bridge MacBook Air.
+为了显示这种技巧可以获得多少的性能提升，我们可以设置生产种类[OneToOne performance test](../blob/master/src/perftest/java/com/lmax/disruptor/sequenced/OneToOneSequencedThroughputTest.java).  Tests run on i7 Sandy Bridge MacBook Air.
+
+
 
 ### Multiple Producer
 
