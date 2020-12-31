@@ -322,11 +322,15 @@ public class LongEventMain
 
 ## Alternative Wait Strategies
 
-The default wait strategy used by the Disruptor is the BlockingWaitStrategy.  Internally the BlockingWaitStrategy uses a typical lock and condition variable to handle thread wake-up.  The BlockingWaitStrategy is the slowest of the available wait strategies, but is the most conservative with the respect to CPU usage and will give the most consistent behaviour across the widest variety of deployment options.  However, again knowledge of the deployed system can allow for additional performance.
+Disruptor默认的等待策略是BlockingWaitStrategy。BlockingWaitStrategy内部用的是典型的锁和状态变量来管理线程唤醒。BlockingWaitStrategy是所有策略中最慢的，但对于CPU使用也是最保守的，它在很多不同的部署中有最一致的表现。然而，对于部署系统的了解可以让我们再一次进一步提升性能。
 
-### [SleepingWaitStrategy](../blob/master/src/main/java/com/lmax/disruptor/SleepingWaitStrategy.java)
 
-Like the BlockingWaitStrategy the SleepingWaitStrategy it attempts to be conservative with CPU usage, by using a simple busy wait loop, but uses a call to [`LockSupport.parkNanos(1)`](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/LockSupport.html#parkNanos(long)) in the middle of the loop.  On a typical Linux system this will pause the thread for around 60µs.  However it has the benefit that the producing thread does not need to take any action other increment the appropriate counter and does not require the cost of signalling a condition variable.  However, the mean latency of moving the event between the producer and consumer threads will be higher.  It works best in situations where low latency is not required, but a low impact on the producing thread is desired.  A common use case is for asynchronous logging.
+### [SleepingWaitStrategy](../blob/master/src/main/java/com/lmax/disruptor/SleepingWaitStrategy.Java)
+
+像BlockingWaitStrategy，SleepingWaitStrategy试图保守利用CPU，用忙碌等待循环，但是在循环中调用[`LockSupport.parkNanos(1)`](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/LockSupport.html#parkNanos(long))，在一个典型的Linux系统上它会暂停线程60µs左右。然而它的好处是生产者线程除了给计数器增值并不需要做别的事情，它不需要通知状态变量。但是
+
+
+  On a typical Linux system this will pause the thread for around 60µs.  However it has the benefit that the producing thread does not need to take any action other increment the appropriate counter and does not require the cost of signalling a condition variable.  However, the mean latency of moving the event between the producer and consumer threads will be higher.  It works best in situations where low latency is not required, but a low impact on the producing thread is desired.  A common use case is for asynchronous logging.
 
 ### [YieldingWaitStrategy](../blob/master/src/main/java/com/lmax/disruptor/YieldingWaitStrategy.java)
 
