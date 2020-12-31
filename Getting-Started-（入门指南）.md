@@ -225,7 +225,7 @@ for (long l = 0; true; l++)
 
 使用方法引用替换匿名lambda可以以下方式写。
 
-Give that method references can be used instead of anonymous lamdbas it is possible to rewrite the example in this fashion.
+
 
 ```Java
 import com.lmax.disruptor.dsl.Disruptor;
@@ -273,9 +273,10 @@ public class LongEventMain
 }
 ```
 
-# Basic Tuning Options
+# 基本参数调试
 
-Using the above approach will work functionally in the widest set of deployment scenarios.  However, if you able to make certain assumptions about the hardware and software environment that the Disruptor will run in then you can take advantage of a number of tuning options to improve performance.  There are 2 main options for tuning, single vs. multiple producers and alternative wait strategies.
+使用上文的方式可以适配很多部署方案。然而如果你可以假设Disruptor运行的软硬件环境，你可以利用调试参数提升性能。有两种主要的调试参数，单一生产者vs多生产者和不同的等待策略。
+
 
 ## Single vs. Multiple Producers
 
