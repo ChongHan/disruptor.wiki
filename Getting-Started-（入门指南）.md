@@ -120,9 +120,11 @@ public class LongEventProducer
 }
 ```
 
-What becomes immediately obvious is that event publication becomes more involved than using a simple queue.  This is due to the desire for event preallocation.  It requires (at the lowest level) a 2-phase approach to message publication, i.e. claim the slot in the ring buffer then publish the available data.  It is also necessary to wrap publication in a try/finally block.  If we claim a slot in the Ring Buffer (calling RingBuffer.next()) then we must publish this sequence.  Failing to do so can result in corruption of the state of the Disruptor.  Specifically, in the multi-producer case this will result in the consumers stalling and being unable to recover without a restart.  Therefore it is recommended that the EventTranslator APIs be used.
+最显见的是事件发布比普通的队列参与的更加深入。这是受事件预分配的驱动。它需要（在最底层）两阶段的处理来发布消息。例如认领ring buffer上的段位然后发布数据。另外一个需要做的事情时把发布逻辑包括在try/finally中。如果我们通过调用RingBuffer.next()认领了段位，我们必须发布这个sequence。如果没有的话会导致Disruptor的状态错误。更准确的说，在多发布者的情况下这回导致消费者停顿并只能重启以恢复。所以这就是为什么我们推荐使用上文中的EventTranslator API。
 
-The final step is to wire the whole thing together.  It is possible to wire all of the components manually, however it can be a little bit complicated so a DSL is provided to simplify construction.  Some of the more complicated options are not available via the DSL, however it is suitable for most circumstances.
+最后一个步骤是把所有的部分连接到一起。我们可以手动链接所有的部分，但是它有一点复杂，所以为了方便有一个提供的DSL。一些复杂的设置在DSL中不支持，但是它适合大部分的情形。
+
+
 
 ```Java
 import com.lmax.disruptor.dsl.Disruptor;
