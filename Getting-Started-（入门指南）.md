@@ -2,9 +2,9 @@
 
 The Disruptor jar file is available from [Maven Central](http://search.maven.org/#search%7Cgav%7C1%7Cg%3A%22com.lmax%22%20AND%20a%3A%22disruptor%22) and can be integrated into your dependency manager of choice from there.
 
-# Basic Event Produce and Consume
+# 基本生产和消费事件
 
-To get started with the Disruptor we are going to consider very simple and contrived example, one that will pass a single long value from a producer to a consumer, where the consumer will simply print out the value.  Firstly we will define the Event that will carry the data.
+我们先看一个基本的认为例子，生产者传送一个long给消费者，消费者简单的打印值。首先我们将定义传输数据的Event。
 
 ```Java
 public class LongEvent
@@ -18,7 +18,8 @@ public class LongEvent
 }
 ```
 
-In order to allow the Disruptor to preallocate these events for us, we need to an EventFactory that will perform the construction
+为了让Disruptor预分配这些事件，我们需要一个EventFactory来构造LongEvent。
+
 
 ```Java
 import com.lmax.disruptor.EventFactory;
@@ -32,7 +33,8 @@ public class LongEventFactory implements EventFactory<LongEvent>
 }
 ```
 
-Once we have the event defined we need to create a consumer that will handle these events.  In our case all we want to do is print the value out the the console.
+我们将事件定义后要创建一个消费者来处理这些事件。在我们的案例中我们只需要将值输出到终端。
+
 
 ```Java
 import com.lmax.disruptor.EventHandler;
@@ -46,11 +48,12 @@ public class LongEventHandler implements EventHandler<LongEvent>
 }
 ```
 
-We will need a source for these events, for the sake of an example I am going to assume that the data is coming from some sort of I/O device, e.g. network or file in the form of a ByteBuffer.
+我们需要事件的源，为了例子我们假设数据来自某I/O设备，例如网络或者文件，以ByteBuffer的形式。
 
-### Publishing Using Translators
 
-With version 3.0 of the Disruptor a richer Lambda-style API was added to help developers by encapsulating this complexity within the Ring Buffer, so post-3.0 the preferred approach for publishing messages is via the Event Publisher/Event Translator portion of the API.  E.g.
+### 用Translators发布
+
+Disruptor 3.0纳入了Lambda风格的API来帮助开发者将复杂度封装到Ring Buffer中，所以在3.0之后推荐的发布消息方式是通过Event Publisher/Event Translator的API部分。例如：
 
 ```Java
 import com.lmax.disruptor.RingBuffer;
