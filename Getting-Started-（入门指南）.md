@@ -330,17 +330,21 @@ Disruptor默认的等待策略是BlockingWaitStrategy。BlockingWaitStrategy内�
 像BlockingWaitStrategy，SleepingWaitStrategy试图保守利用CPU，用忙碌等待循环，但是在循环中调用[`LockSupport.parkNanos(1)`](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/locks/LockSupport.html#parkNanos(long))，在一个典型的Linux系统上它会暂停线程60µs左右。然而它的好处是生产者线程除了给计数器增值并不需要做别的事情，它不需要通知状态变量。但是这会导致事件从生产者到消费者线程的延迟会增加。这最好在不需要低延迟，但是希望对消费者线程低影响的情景下使用。这是一个通常在异步logging中使用的策略。
 
 
-### [YieldingWaitStrategy](../blob/master/src/main/java/com/lmax/disruptor/YieldingWaitStrategy.java)
+### [YieldingWaitStrategy](../blob/master/src/main/java/com/lmax/disruptor/YieldingWaitStrategy.Java)
 
-The YieldingWaitStrategy is one of 2 Wait Strategies that can be use in low latency systems, where there is the option to burn CPU cycles with the goal of improving latency.  The YieldingWaitStrategy will busy spin waiting for the sequence to increment to the appropriate value.  Inside the body of the loop [`Thread.yield()`](http://docs.oracle.com/javase/7/docs/api/java/lang/Thread.html#yield()) will be called allowing other queued threads to run.  This is the recommended wait strategy when need very high performance and the number of Event Handler threads is less than the total number of logical cores, e.g. you have hyper-threading enabled.
+YieldingWaitStrategy 是两个适合低延迟系统中的等待策略之一，可以牺牲CPU cycle来提升延迟。YieldingWaitStrategy可以忙碌等待sequence增值到合适的值。在循环中调用[`Thread.yield()`](http://docs.oracle.com/javase/7/docs/api/java/lang/Thread.html#yield())使其他等待的线程可以执行。这是在需要高性能并且Event Handler线程小于总逻辑核心的情况下推荐的等待策略。例如你有打开超线程。
 
-### [BusySpinWaitStrategy](../blob/master/src/main/java/com/lmax/disruptor/BusySpinWaitStrategy.java)
 
-The BusySpinWaitStrategy is the highest performing Wait Strategy, but puts the highest constraints on the deployment environment.  This wait strategy should only be used if the number of Event Handler threads is smaller than the number of **physical** cores on the box.  E.g. hyper-threading should be disabled.
 
-# Clearing Objects From the Ring Buffer
+### [BusySpinWaitStrategy](../blob/master/src/main/java/com/lmax/disruptor/BusySpinWaitStrategy.Java)
 
-When passing data via the Disruptor, it is possible for objects to live longer than intended.  To avoid this happening it may be necessary to clear out the event after processing it.  If you have a single event handler clearing out the value within the same handler is sufficient.  If you have a chain of event handlers, then you may need a specific handler placed at the end of the chain to handle clearing out the object.
+BusySpinWaitStrategy是性能最好的的等待策略，但是它对部属环境的限制也是最高的。这个等待策略应该被应用在Event Handler线程数少于机器的物理核心。例如超线程并未开启。
+
+
+# 从Ring Buffer中清除对象
+
+当数据通过Disruptor，对象可能存活时间长于期望。为了避免这种情况发生，有可能需要在处理事件后清扫。如果你有一个Event Handler，你可以在这个handler中清扫。如果你有一系列的Event Handlers，那么你可以有一个特殊的handler放在链的最后清扫对象。
+
 
 ```Java
 class ObjectEvent<T>
